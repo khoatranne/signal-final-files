@@ -1,0 +1,504 @@
+{
+    "layer1_ambient": [
+        {
+            "filename": "Airplane.mp3",
+            "path": "/sounds/layer1_ambient/Airplane.mp3",
+            "features": {
+                "duration": 860.03,
+                "tempo": 103.36,
+                "brightness": 536.28,
+                "energy": 0.2754,
+                "zcr": 0.0171,
+                "tags": [
+                    "High",
+                    "Dark",
+                    "Smooth"
+                ]
+            }
+        },
+        {
+            "filename": "Typewriter Sound.mp3",
+            "path": "/sounds/layer1_ambient/Typewriter Sound.mp3",
+            "features": {
+                "duration": 901.03,
+                "tempo": 92.29,
+                "brightness": 3056.48,
+                "energy": 0.0014,
+                "zcr": 0.1426,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Train Movement Sound.mp3",
+            "path": "/sounds/layer1_ambient/Train Movement Sound.mp3",
+            "features": {
+                "duration": 910.47,
+                "tempo": 95.7,
+                "brightness": 1410.97,
+                "energy": 0.0659,
+                "zcr": 0.071,
+                "tags": [
+                    "Low",
+                    "Dark",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Library Sound.m4a",
+            "path": "/sounds/layer1_ambient/Library Sound.m4a",
+            "features": {
+                "duration": 1818.07,
+                "tempo": 89.1,
+                "brightness": 1915.77,
+                "energy": 0.0039,
+                "zcr": 0.0745,
+                "tags": [
+                    "Low",
+                    "Dark",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Writing Sounds.mp3",
+            "path": "/sounds/layer1_ambient/Writing Sounds.mp3",
+            "features": {
+                "duration": 899.47,
+                "tempo": 103.36,
+                "brightness": 1998.39,
+                "energy": 0.0137,
+                "zcr": 0.0793,
+                "tags": [
+                    "Low",
+                    "Dark",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Coffee Shop.mp3",
+            "path": "/sounds/layer1_ambient/Coffee Shop.mp3",
+            "features": {
+                "duration": 1791.41,
+                "tempo": 123.05,
+                "brightness": 2093.99,
+                "energy": 0.0241,
+                "zcr": 0.0834,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Restaurant Sound.mp3",
+            "path": "/sounds/layer1_ambient/Restaurant Sound.mp3",
+            "features": {
+                "duration": 600.0,
+                "tempo": 129.2,
+                "brightness": 2091.33,
+                "energy": 0.0092,
+                "zcr": 0.0766,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Shopping Mall Ambience.mp3",
+            "path": "/sounds/layer1_ambient/Shopping Mall Ambience.mp3",
+            "features": {
+                "duration": 180.69,
+                "tempo": 123.05,
+                "brightness": 1964.78,
+                "energy": 0.0287,
+                "zcr": 0.0982,
+                "tags": [
+                    "Low",
+                    "Dark",
+                    "Noisy"
+                ]
+            }
+        }
+    ],
+    "layer2_nature": [
+        {
+            "filename": "Sea Waves.mp3",
+            "path": "/sounds/layer2_nature/Sea Waves.mp3",
+            "features": {
+                "duration": 76.3,
+                "tempo": 117.45,
+                "brightness": 2144.07,
+                "energy": 0.0303,
+                "zcr": 0.078,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Summer Outdoor.mp3",
+            "path": "/sounds/layer2_nature/Summer Outdoor.mp3",
+            "features": {
+                "duration": 467.42,
+                "tempo": 136.0,
+                "brightness": 1302.91,
+                "energy": 0.0006,
+                "zcr": 0.0498,
+                "tags": [
+                    "Low",
+                    "Dark",
+                    "Smooth"
+                ]
+            }
+        },
+        {
+            "filename": "Outdoor.mp3",
+            "path": "/sounds/layer2_nature/Outdoor.mp3",
+            "features": {
+                "duration": 51.5,
+                "tempo": 103.36,
+                "brightness": 1456.4,
+                "energy": 0.0025,
+                "zcr": 0.0586,
+                "tags": [
+                    "Low",
+                    "Dark",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Cold Wind.mp3",
+            "path": "/sounds/layer2_nature/Cold Wind.mp3",
+            "features": {
+                "duration": 102.26,
+                "tempo": 117.45,
+                "brightness": 707.12,
+                "energy": 0.0273,
+                "zcr": 0.0399,
+                "tags": [
+                    "Low",
+                    "Dark",
+                    "Smooth"
+                ]
+            }
+        },
+        {
+            "filename": "Cricket Night.mp3",
+            "path": "/sounds/layer2_nature/Cricket Night.mp3",
+            "features": {
+                "duration": 29.3,
+                "tempo": 117.45,
+                "brightness": 3325.16,
+                "energy": 0.0054,
+                "zcr": 0.2633,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Rain.mp3",
+            "path": "/sounds/layer2_nature/Rain.mp3",
+            "features": {
+                "duration": 15.07,
+                "tempo": 112.35,
+                "brightness": 2952.74,
+                "energy": 0.0112,
+                "zcr": 0.1202,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Wind Chimes of Shells.mp3",
+            "path": "/sounds/layer2_nature/Wind Chimes of Shells.mp3",
+            "features": {
+                "duration": 89.03,
+                "tempo": 161.5,
+                "brightness": 4627.98,
+                "energy": 0.0006,
+                "zcr": 0.3691,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Morning Farm.mp3",
+            "path": "/sounds/layer2_nature/Morning Farm.mp3",
+            "features": {
+                "duration": 85.94,
+                "tempo": 161.5,
+                "brightness": 3668.51,
+                "energy": 0.0008,
+                "zcr": 0.2342,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Bamboo Forest.mp3",
+            "path": "/sounds/layer2_nature/Bamboo Forest.mp3",
+            "features": {
+                "duration": 60.88,
+                "tempo": 129.2,
+                "brightness": 3556.81,
+                "energy": 0.0097,
+                "zcr": 0.2596,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Warm Afternoon Outdoors.mp3",
+            "path": "/sounds/layer2_nature/Warm Afternoon Outdoors.mp3",
+            "features": {
+                "duration": 217.83,
+                "tempo": 123.05,
+                "brightness": 3562.23,
+                "energy": 0.0005,
+                "zcr": 0.2418,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Lake Shore.mp3",
+            "path": "/sounds/layer2_nature/Lake Shore.mp3",
+            "features": {
+                "duration": 122.09,
+                "tempo": 107.67,
+                "brightness": 2509.98,
+                "energy": 0.0182,
+                "zcr": 0.1451,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "River Streams.mp3",
+            "path": "/sounds/layer2_nature/River Streams.mp3",
+            "features": {
+                "duration": 301.3,
+                "tempo": 123.05,
+                "brightness": 2453.07,
+                "energy": 0.0384,
+                "zcr": 0.129,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Dawn Sea.mp3",
+            "path": "/sounds/layer2_nature/Dawn Sea.mp3",
+            "features": {
+                "duration": 172.06,
+                "tempo": 143.55,
+                "brightness": 2756.65,
+                "energy": 0.0134,
+                "zcr": 0.1551,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Night Jungle.mp3",
+            "path": "/sounds/layer2_nature/Night Jungle.mp3",
+            "features": {
+                "duration": 211.49,
+                "tempo": 107.67,
+                "brightness": 4176.83,
+                "energy": 0.0026,
+                "zcr": 0.3168,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Spring Forrest.mp3",
+            "path": "/sounds/layer2_nature/Spring Forrest.mp3",
+            "features": {
+                "duration": 181.35,
+                "tempo": 129.2,
+                "brightness": 3140.6,
+                "energy": 0.0003,
+                "zcr": 0.1974,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Farm Morning with Sheep.mp3",
+            "path": "/sounds/layer2_nature/Farm Morning with Sheep.mp3",
+            "features": {
+                "duration": 104.14,
+                "tempo": 172.27,
+                "brightness": 2727.18,
+                "energy": 0.0012,
+                "zcr": 0.1442,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        },
+        {
+            "filename": "Water Bubbling.mp3",
+            "path": "/sounds/layer2_nature/Water Bubbling.mp3",
+            "features": {
+                "duration": 269.89,
+                "tempo": 117.45,
+                "brightness": 131.29,
+                "energy": 0.0131,
+                "zcr": 0.0056,
+                "tags": [
+                    "Low",
+                    "Dark",
+                    "Smooth"
+                ]
+            }
+        },
+        {
+            "filename": "Fire.mp3",
+            "path": "/sounds/layer2_nature/Fire.mp3",
+            "features": {
+                "duration": 190.54,
+                "tempo": 112.35,
+                "brightness": 3114.23,
+                "energy": 0.0014,
+                "zcr": 0.1023,
+                "tags": [
+                    "Low",
+                    "Bright",
+                    "Noisy"
+                ]
+            }
+        }
+    ],
+    "layer3_melodic": [
+        {
+            "filename": "Jahzzar - Forest Pan.mp3",
+            "path": "/sounds/layer3_melodic/Jahzzar - Forest Pan.mp3",
+            "features": {
+                "duration": 406.73,
+                "tempo": 152.0,
+                "brightness": 524.34,
+                "energy": 0.0483,
+                "zcr": 0.0153,
+                "tags": [
+                    "Low",
+                    "Dark",
+                    "Smooth"
+                ]
+            }
+        },
+        {
+            "filename": "Bright Halo.mp3",
+            "path": "/sounds/layer3_melodic/Bright Halo.mp3",
+            "features": {
+                "duration": 256.15,
+                "tempo": 99.38,
+                "brightness": 910.37,
+                "energy": 0.0366,
+                "zcr": 0.039,
+                "tags": [
+                    "Low",
+                    "Dark",
+                    "Smooth"
+                ]
+            }
+        },
+        {
+            "filename": "Lightning Traveler - Quantum Journey.mp3.mp3",
+            "path": "/sounds/layer3_melodic/Lightning Traveler - Quantum Journey.mp3.mp3",
+            "features": {
+                "duration": 103.95,
+                "tempo": 129.2,
+                "brightness": 596.94,
+                "energy": 0.112,
+                "zcr": 0.031,
+                "tags": [
+                    "High",
+                    "Dark",
+                    "Smooth"
+                ]
+            }
+        },
+        {
+            "filename": "Lightning Traveler - Quantum Horizon.mp3.mp3",
+            "path": "/sounds/layer3_melodic/Lightning Traveler - Quantum Horizon.mp3.mp3",
+            "features": {
+                "duration": 111.69,
+                "tempo": 92.29,
+                "brightness": 551.9,
+                "energy": 0.115,
+                "zcr": 0.0263,
+                "tags": [
+                    "High",
+                    "Dark",
+                    "Smooth"
+                ]
+            }
+        },
+        {
+            "filename": "BLV8ION - Onedaneira - Clearfield.mp3.mp3",
+            "path": "/sounds/layer3_melodic/BLV8ION - Onedaneira - Clearfield.mp3.mp3",
+            "features": {
+                "duration": 128.02,
+                "tempo": 0.0,
+                "brightness": 600.52,
+                "energy": 0.0084,
+                "zcr": 0.0336,
+                "tags": [
+                    "Low",
+                    "Dark",
+                    "Smooth"
+                ]
+            }
+        }
+    ]
+}

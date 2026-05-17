@@ -1,0 +1,427 @@
+Fulbright University Vietnam
+
+
+
+
+
+
+Final Project Report: Nhạc Nhẽo
+ENG209 - Signals, Systems, and Control (Spring 2026)
+Instructor: Nguyen Trong Kien
+
+
+
+
+
+
+
+
+
+Team Members: 
+Tran Luu Anh Khoa - 240176
+Le Ngo Mai Uyen – 230134
+
+Table of Contents
+Abstract	1
+1. Introduction	1
+1.1 Initial Project Idea	1
+1.2 Research Realization	1
+1.3 Project Objectives	1
+2. System Overview	1
+2.1 System Description	1
+2.2 System Pipeline	1
+2.3 Hardware Components	1
+3.  Data Acquisition	1
+3.1 Previous Midterm Foundation	1
+3.2 Raw Signal Collection	1
+4. Signal Processing	1
+4.1 FFT Experimentation	1
+4.2 Global Normalization	1
+4.3 TinyML Signal-Quality Classification	1
+4.3.1 Raw DNN Architecture	1
+4.3.2 TensorFlow Lite Micro Deployment	1
+4.4 Adaptive Threshold BPM Calculation	1
+4.5 WiFi-Based Environmental Scanning	1
+5. Adaptive Soundscape System	1
+5.1 Sound Categories	1
+Ambient Sounds	1
+Nature Sounds	1
+Melodic Sounds	1
+5.2 Mapping Logic	1
+5.3 User Interaction Flow	1
+6. Prototype Demonstration	1
+7. Challenges & Future Improvements	1
+7.1 Challenges	1
+7.1.1 Limitations of Physiological Emotion Interpretation	1
+7.1.2 Sound Mapping Challenges	1
+7.2 Future Improvements	1
+8. Conclusion	1
+References	1
+
+
+
+
+Abstract
+This project explores an embedded interactive system that uses physiological signals and environmental context to influence adaptive sound output. The system collects photoplethysmography (PPG) signals from a MAX30102 sensor connected to a Yolo ESP32-S3 microcontroller. The embedded device performs signal acquisition, normalization, TinyML-based signal-quality classification, BPM estimation, and WiFi scanning before transmitting processed data to a Python Flask application.
+At the beginning of the project, the team initially planned to transform heart-rate activity into generative music compositions. The original concept was based on mapping heart-rate changes into different combinations of sound layers and musical structures over time. However, after experimenting with real sensor data and reviewing literature on physiological emotion recognition, the team realized that heart-rate signals alone are insufficient for reliable emotional interpretation.
+As a result, the project direction gradually shifted away from direct emotion detection and toward adaptive sound-atmosphere selection. Instead of attempting to scientifically determine emotions, the final system explores how physiological activity and environmental context can dynamically influence different categories of sound.
+The main focus of the project became data processing, signal interpretation, and mapping design rather than pure heart-rate estimation. This report documents the full development process, including signal acquisition, FFT experimentation, normalization, BPM extraction, TinyML deployment, environmental sensing, audio analysis, and iterative mapping exploration.
+
+
+
+1. Introduction
+1.1 Initial Project Idea
+At the beginning of the project, our team initially wanted to create a system that could transform heart-rate activity into generative music. The original concept was not focused on directly detecting emotions. Instead, we imagined that different heart-rate patterns could continuously influence musical elements, gradually creating a unique sound composition over time.
+The initial idea can be summarized as:
+Heart-rate signal → Sound Mapping → Generative Music
+We originally planned to map heart-rate activity into different combinations of sounds, tones, or musical layers. As the user’s heart rate changed over time, the system would continuously generate evolving audio patterns, resulting in a semi-random music composition influenced by physiological activity.
+For example:
+	•	Slower and more stable heart rates might produce calmer sound combinations
+	•	Faster or more variable heart rates might create denser or more energetic musical structures.
+At this stage, the project was more experimental and artistic in direction.
+1.2 Research Realization
+As development progressed, we began collecting real PPG signals from the MAX30102 sensor and studying research papers related to physiological emotion recognition. This quickly revealed that heart-rate interpretation is significantly more complicated than we initially expected.
+Initially, we assumed that heart-rate signals alone could directly represent emotional states such as stress, calmness, or excitement. However, after reviewing literature and experimenting with real sensor data, we discovered several important limitations:
+	•	Similar BPM values may appear under very different conditions
+	•	High BPM does not necessarily indicate stress
+	•	Likewise, low BPM does not necessarily indicate calmness
+	•	Physiological responses vary significantly between individuals
+Research literature also showed that emotion-recognition systems rarely rely on heart rate alone. Instead, many systems combine multiple physiological and contextual signals to improve reliability and reduce ambiguity. Commonly used modalities include:
+	•	HRV (Heart Rate Variability)
+	•	Respiration
+	•	EEG
+	•	Skin conductance (EDA/GSR)
+	•	Facial expression
+	•	Skin temperature
+According to Shu et al. (2018), physiological emotion recognition is highly affected by inter-subject variability and usually requires multimodal sensing approaches rather than a single physiological signal source. Similarly, Can et al. (2019) noted that heart-rate-related features alone are often insufficient for distinguishing emotional states because different emotions may produce similar cardiovascular responses.
+We also found that many recent emotion-recognition systems combine physiological sensing with contextual or behavioral modalities such as facial expressions, audio analysis, and environmental information to improve classification reliability (Dzedzickis et al., 2020).
+This became one of the most important turning points of the project. Instead of attempting direct emotion classification, we shifted the project toward exploratory sensory interaction and adaptive sound-atmosphere selection. The system no longer attempts to scientifically determine emotional states. Instead, it explores how physiological activity and environmental context may dynamically influence different sound environments.
+
+1.3 Project Objectives
+The main objective of this project is to explore how physiological signals can be processed and used to influence adaptive sound environments in real time.
+More specifically, the project aims to:
+	•	Collect real-time PPG signals using the MAX30102 sensor
+	•	Process physiological data on an embedded ESP32-S3 platform
+	•	Implement TinyML-based signal-quality classification
+	•	Estimate BPM from raw PPG signals
+	•	Explore how physiological activity may influence sound selection
+	•	Integrate environmental context using WiFi scanning
+	•	Develop a real-time interactive prototype that connects embedded sensing with adaptive audio behavior
+Beyond heart-rate measurement itself, the project mainly focuses on the challenges of signal processing, interpretation, and mapping design.
+Another important objective is to investigate the limitations of physiological emotion interpretation and understand how biosignals can be meaningfully integrated into interactive systems without overclaiming scientific emotional accuracy.
+
+
+
+2. System Overview
+2.1 System Description
+The system is designed as a complete sensing-to-interaction pipeline.
+First, the user places their finger on the MAX30102 sensor. The sensor captures photoplethysmography (PPG) signals related to blood volume changes caused by heartbeats. The ESP32-S3 microcontroller continuously collects these signals and processes them in real time.
+The acquired signal then undergoes preprocessing and normalization before being passed into a TinyML model deployed using TensorFlow Lite Micro. The model classifies the signal as either “Good” or “Bad” quality. This step is important because physiological signals are highly sensitive to motion artifacts, finger placement, and inconsistent contact pressure.
+If the signal quality is classified “Good”, the system estimates the user’s heart rate using adaptive threshold peak detection. The BPM estimation is performed directly on the ESP32-S3 using lightweight real-time processing methods.
+At the same time, the ESP32-S3 scans nearby WiFi networks and measures network density and signal strength. In this project, WiFi activity is used as a simple environmental-context indicator representing how digitally active the surrounding environment may be.
+The processed data is then transmitted through serial communication to a Python Flask application running on a laptop. The Flask backend manages real-time communication, front-end visualization, and audio processing.
+Finally, the physiological and environmental data are used to influence adaptive calming sound environments. The system dynamically selects between three sound categories: ambient sounds, nature sounds, and melodic sounds. 
+Rather than attempting scientific emotion detection, the final system explores how physiological activity and environmental context can influence interactive sound atmospheres in real time.
+2.2 System Pipeline
+The overall pipeline of the system is shown below:
+
+2.3 Hardware Components
+Component
+Purpose
+ESP32-S3 Development Board
+Main microcontroller used for signal acquisition, processing, TinyML inference, and WiFi scanning
+MAX30102 Sensor
+Optical PPG sensor used to collect heart-rate related signals
+Laptop
+Used for serial monitoring, visualization, debugging, and prototype audio output
+The current prototype runs using an ESP32-S3 connected to a MAX30102 sensor and communicates with a laptop through serial communication.
+
+Figure 1 Hardware Schematic
+
+3.  Data Acquisition
+3.1 Previous Midterm Foundation
+The earlier midterm project focused on:
+	•	Real-time PPG acquisition using the MAX30102 sensor
+	•	Waveform visualization
+	•	FFT analysis
+	•	BPM extraction
+	•	Embedded heart-rate estimation on the ESP32 platform
+That stage established the basic physiological sensing pipeline used in this final project.
+For the final project, the focus shifted beyond basic heart-rate measurement toward:
+	•	Signal reliability
+	•	Data preprocessing
+	•	TinyML-based signal-quality evaluation
+	•	Adaptive sound mapping
+	•	Interpretation of physiological activity
+3.2 Raw Signal Collection
+The ESP32-S3 continuously acquires PPG samples from the MAX30102 sensor.
+The following parameters were used in the embedded implementation:
+Parameter
+Value
+Window Size
+800 samples
+Effective Sampling Rate
+100 Hz
+ADC Rate
+400 Hz
+Averaging
+4 samples
+LED Brightness
+0x2F
+Signal Duration
+8 seconds
+The raw signal includes:
+	•	Periodic heartbeat peaks
+	•	Low-frequency drift
+	•	Motion artifacts
+	•	Environmental noise.
+The collected waveform was visualized in Python for analysis and verification.
+
+Figure 2 Live PPG on Python
+During experimentation, several practical acquisition challenges were observed. Small finger movements could significantly distort the waveform. Different finger pressures changed reflected light intensity and affected signal amplitude consistency. In some cases, unstable contact produced highly noisy or unusable signals. These challenges became one of the main motivations for introducing preprocessing and TinyML-based signal-quality classification in the later stages of the project.
+4. Signal Processing
+4.1 Fast Fourier Transform Experimentation (FFT)
+FFT analysis was performed during offline experimentation in Python to inspect the quality of the PPG signal by evaluating the frequency-domain characteristics.
+The FFT analysis helped:
+	•	Identify dominant heartbeat frequencies
+	•	Observe noise behavior
+	•	Inspect waveform stability
+	•	Better understand motion artifacts
+Typical heartbeat frequencies appeared approximately within:
+1–2 Hz ≈ 60–120 BPM
+The FFT plots also revealed unwanted low-frequency drift and higher-frequency noise components.
+[Insert FFT Plot Here]
+Although FFT experimentation was useful for understanding signal behavior, FFT processing was not deployed directly on the ESP32-S3 in the final implementation. Instead, it was mainly used as an offline analysis and debugging tool.
+4.2 Global Normalization
+One of the most important preprocessing challenges encountered during development was the inconsistency of raw PPG signal amplitudes across different recordings. Although the same MAX30102 sensor and ESP32-S3 hardware were used throughout the project, the collected signals still varied significantly depending on real-world usage conditions. 
+Several factors affected waveform amplitude and stability, including:
+	•	Finger pressure
+	•	Sensor placement
+	•	Skin characteristics
+	•	Motion conditions
+As a result, two recordings from the same person could produce very different numerical ranges even when the underlying heart activity was relatively similar. For example, some recordings produced relatively small waveform amplitudes while others produced much larger values due to stronger reflected infrared intensity. This became an important issue for TinyML inference because neural networks are highly sensitive to input scale and distribution. If the numerical characteristics of the inference data differ significantly from the data used during training, model performance can become unstable. To reduce this inconsistency, global normalization was implemented before TinyML inference. The normalization parameters were computed from the entire training dataset during Python experimentation:
+
+
+Normalization is performed using:
+
+Where:
+Symbol
+Meaning
+
+raw PPG sample
+
+global dataset mean
+
+global dataset standard deviation
+This process centers the signal around zero and scales it into a more consistent numerical range. As a result, the model can focus more on waveform patterns rather than raw amplitude differences.
+Initially, per-window normalization was also tested:
+
+However, this produced unstable behavior because every signal segment was scaled independently. Noisy signals could become artificially similar to clean signals, reducing classification reliability. Global normalization performed better because all recordings were transformed using the same fixed reference values. This preserved more consistent relationships between clean and noisy waveforms while also matching the normalization used during model training.
+In the ESP32-S3 firmware, normalization is performed directly before TensorFlow Lite inference:
+for (int i = 0; i < WINDOW_SIZE; i++)
+    input_tensor->data.f[i] =
+        (raw_buffer[i] - GLOBAL_MEAN) / GLOBAL_STD;
+
+4.3 TinyML Signal-Quality Classification
+One of the most important additions in the final project was the implementation of TinyML-based signal-quality classification.
+During experimentation, BPM estimation became highly unstable whenever the PPG signal degraded due to motion artifacts, inconsistent finger placement, or poor sensor contact. Instead of directly trusting every waveform window, the system first evaluates whether the incoming signal is reliable enough for interpretation.
+The TinyML classifier categorizes each signal window into two classes:
+Label
+Meaning
+Good
+usable physiological signal
+Bad
+noisy or unreliable signal
+The implementation was developed based on the hands-on AI Lecture 26 Document tutorial framework, which introduced TensorFlow Lite Micro deployment on the ESP32-S3 using the MAX30102 sensor. The tutorial covered:
+	•	Signal collection
+	•	Global normalization 
+	•	TensorFlow Lite Micro inference 
+	•	Embedded signal-quality classification 
+Our project extends this framework into a larger interactive calming system by integrating:
+	•	BPM estimation 
+	•	Environmental WiFi analysis 
+	•	Adaptive sound mapping 
+	•	Real-time audio interaction 
+The overall inference pipeline is:
+PPG acquisition → global normalization → TinyML inference → quality classification
+The ESP32-S3 collects 800 PPG samples over an 8-second window, normalizes the signal using the global dataset parameters, and feeds the processed data into the TinyML model for inference.
+If the signal is classified as unreliable, BPM estimation is rejected or replaced using fallback handling logic implemented directly on the ESP32-S3:
+if (best == 1 && best_s > 0.8) {     bpm = 0; } else if (bpm < 40 || bpm > 180) {     bpm = 72; }
+In this implementation, signals classified as highly unreliable are prevented from generating BPM outputs. Additional validation is also applied to reject physiologically unrealistic BPM values. This significantly improved system stability during real-time testing because noisy physiological signals no longer produced unstable or unrealistic BPM estimations. The final implementation uses a lightweight Raw DNN model deployed using TensorFlow Lite Micro on the ESP32-S3. The model architecture and deployment workflow are discussed in the following subsections. 
+4.3.1 Raw DNN Architecture
+The TinyML classifier used in this project is based on a lightweight Deep Neural Network (DNN) architecture designed for binary signal-quality classification.
+A DNN is a neural network composed of multiple fully connected layers that learn patterns directly from input data. In this project, the input to the model is a normalized PPG signal window containing 800 samples collected over approximately 8 seconds.
+The deployed implementation uses the Raw DNN configuration provided in the laboratory tutorial framework:
+#include "model_raw_dnn.h" #define MODEL_DATA model_raw_dnn_tflite #define MODEL_NAME "Raw DNN"
+The model processes raw normalized waveform samples directly without requiring manual feature extraction. This simplified the embedded pipeline while still allowing the neural network to learn differences between clean physiological signals and noisy waveforms.
+The overall classification structure can be summarized as:
+Input Signal (800 samples) → Dense Layers → Output Classification
+The output layer produces probabilities corresponding to the previously defined “Good” and “Bad” signal-quality classes.
+The Raw DNN approach was selected because it is computationally lightweight, suitable for embedded deployment, compatible with real-time inference on the ESP32-S3, and sufficiently effective for basic signal-quality classification. 
+Alternative CNN1D architectures were also explored during development:
+// Option 2: CNN1D // #include "model_cnn1d.h"
+However, the Raw DNN model was ultimately selected because it provided a simpler and more stable deployment workflow within the computational limitations of the embedded platform. 
+4.3.2 TensorFlow Lite Micro Deployment
+After training in Python using TensorFlow/Keras, the trained neural network model was converted into TensorFlow Lite format for embedded deployment.
+The final system uses TensorFlow Lite Micro to execute inference directly on the ESP32-S3 microcontroller. TensorFlow Lite Micro is a lightweight inference framework specifically designed for resource-constrained embedded systems.
+The deployment workflow is summarized as:
+Training in Python → TensorFlow Lite Conversion → ESP32-S3 Deployment
+The firmware initializes the TensorFlow Lite Micro environment using:
+#include "tensorflow/lite/micro/all_ops_resolver.h" #include "tensorflow/lite/micro/micro_interpreter.h" #include "tensorflow/lite/schema/schema_generated.h"
+The model is loaded into memory using:
+model = tflite::GetModel(MODEL_DATA);
+A tensor arena is allocated for inference memory management:
+constexpr int kTensorArenaSize = 128 * 1024; uint8_t tensor_arena[kTensorArenaSize];
+
+The interpreter is initialized through:
+static tflite::MicroInterpreter static_interpreter(     model,     resolver,     tensor_arena,     kTensorArenaSize,     &error_reporter );
+During runtime, the ESP32-S3 performs the following sequence:
+	•	Collect 800 PPG samples 
+	•	Apply global normalization 
+	•	Feed normalized data into the input tensor 
+	•	Execute TinyML inference 
+	•	Obtain signal-quality classification result 
+Inference execution is performed using:
+interpreter->Invoke();
+The classification result is then read from the output tensor to determine whether the signal quality is “Good” or “Bad.”
+One important advantage of TensorFlow Lite Micro is that inference is performed entirely on-device without requiring internet connectivity or cloud computation. This reduces latency and enables real-time physiological signal evaluation directly on the embedded hardware.
+4.4 Adaptive Threshold BPM Calculation
+After signal-quality evaluation, BPM estimation is performed using adaptive peak detection.
+The algorithm first computes:
+	•	Signal mean
+	•	Signal standard deviation
+The peak threshold is then calculated dynamically using:
+
+
+Variable
+Description
+
+dynamic peak-detection threshold
+
+average value of the current PPG signal window
+
+standard deviation of the current PPG signal window
+
+experimentally selected scaling factor
+Heartbeat peaks are counted only if they:
+	•	Exceed the threshold
+	•	Greater than neighboring samples
+	•	Satisfy the refractory-period condition
+A refractory period of approximately 400 ms was implemented to prevent repeated counting of the same heartbeat. The BPM is then estimated from the number of detected peaks over the signal duration. Additional validation logic was implemented to improve robustness. If the TinyML model predicts poor signal quality or the BPM falls outside realistic physiological ranges, the output is replaced with fallback handling. This lightweight approach was selected because it maintains stable real-time performance on the ESP32-S3 while remaining computationally efficient.
+4.5 WiFi-Based Environmental Scanning
+The ESP32-S3 includes built-in Wi-Fi capability, which allows the project to experiment with environmental context sensing. The implementation uses the Arduino WiFi.h library to perform nearby network scanning directly on the ESP32-S3 microcontroller. The system scans nearby Wi-Fi networks and records the number of detected networks and the average RSSI (Received Signal Strength Indicator).
+The Wi-Fi scanning process is implemented using WiFi.scanNetworks(). This function returns the number of nearby Wi-Fi access points detected by the ESP32-S3. The signal strength of each detected network is then obtained using WiFi.RSSI(i)
+The system computes the average RSSI value across all detected networks:
+for (int i = 0; i < wifi_count; ++i) {     avg_rssi += WiFi.RSSI(i); } avg_rssi /= wifi_count;
+The collected Wi-Fi data is not intended to measure medical or biological effects of wireless signals. Instead, it is used as a simple environmental-context indicator representing how digitally active or crowded a space may be.
+[Ảnh wifi scan trên web]
+5. Adaptive Soundscape System
+5.1 Sound Categories
+The project uses three sound categories: ambient sounds, nature sounds, and melodic sounds.
+These categories were not selected randomly. Instead, they were chosen based on existing research and common findings in sound therapy, environmental psychology, and music perception studies related to relaxation and cognitive state regulation.
+
+Ambient Sounds
+Ambient sound environments are commonly characterized by slow evolution, low rhythmic intensity, repetitive textures, and minimal sudden changes.
+Research suggests that low-complexity ambient audio may help reduce cognitive overstimulation and promote relaxation by creating stable auditory backgrounds (Kellaris & Kent, 1993). Because of these characteristics, ambient sounds were selected as one of the primary calming sound categories in the system.
+
+Nature Sounds
+Nature sounds such as rain, ocean waves, wind, and forest ambience have been widely studied in stress-reduction research.
+According to Alvarsson et al. (2010), natural sounds can support physiological recovery after stress exposure and may contribute to reduced sympathetic nervous-system activation. Nature sounds are also frequently associated with perceived calmness, environmental safety, and reduced mental fatigue.  For this reason, nature sounds became an important middle-layer category in the project.
+
+Melodic Sounds
+Melodic audio introduces stronger musical structure, rhythm, and tonal movement compared to ambient or environmental sounds. Research in music psychology suggests that melodic music can influence mood, attention, and emotional engagement depending on tempo, harmony, and listener preference (Juslin & Västfjäll, 2008). In this project, melodic sounds were not intended to represent a specific emotion. Instead, they were used to create a more active and engaging auditory atmosphere when physiological activity appeared higher or more dynamic.
+
+Although these sound categories are supported by prior research related to relaxation and auditory perception, the project does not claim that a specific heart-rate pattern directly corresponds to a scientifically validated emotional state. Instead, the system should be understood as an adaptive sensory interaction system rather than a clinical emotional-analysis tool.
+
+5.2 Mapping Logic
+The project does not attempt to scientifically determine emotions from heart rate alone. Instead, heart-rate information is used as a simple physiological indicator to drive different categories of sound output.
+The mapping between signals and sounds was designed experimentally based on the perceived characteristics of each audio category. The system considers estimated BPM, signal quality, and nearby Wi-Fi activity. These values are combined to estimate whether the user environment appears calmer, balanced, or more active.
+The sound selection logic is summarized below:
+Condition
+Example Interpretation
+Sound Type
+Low/stable BPM + lower WiFi activity
+calmer environment
+Ambient
+Moderate BPM + stable signal
+balanced state
+Nature
+Higher BPM or more active conditions
+more alert/active state
+Melodic
+Poor signal quality
+uncertain condition
+Default neutral sound
+The system is designed as an exploratory interaction rather than a scientifically validated emotional analysis tool. Instead of claiming that certain sounds can directly “fix” stress, the project explores how physiological and environmental signals may dynamically influence audio atmosphere selection.
+5.3 User Interaction Flow
+	•	User places finger on sensor.
+	•	PPG signal is collected.
+	•	Signal is filtered and normalized.
+	•	TinyML model evaluates signal quality.
+	•	BPM is estimated.
+	•	WiFi environment is scanned.
+	•	Context is evaluated.
+	•	Adaptive soundscape is generated.
+
+6. Prototype Demonstration
+This is the link to the screen-recorded demonstration. Please turn on the sound before watching.
+
+7. Challenges & Future Improvements
+7.1 Challenges
+7.1.1 Limitations of Physiological Emotion Interpretation
+One of the largest challenges was the interpretation of physiological signals.
+At the beginning of the project, the team initially believed that heart-rate activity could directly represent emotional states. However, after reviewing research literature and experimenting with real data, it became clear that physiological emotion recognition is significantly more complex than expected.
+Heart-rate signals alone are often insufficient for reliable emotional interpretation because different emotions may produce similar cardiovascular responses, physiological responses vary significantly between individuals, and BPM alone lacks contextual information. This realization caused the project direction to shift away from direct emotion classification toward adaptive sensory interaction.
+Future improvements may include integrating additional sensing modalities such as HRV analysis, respiration sensing, skin conductance, temperature sensing, or motion analysis. Multimodal sensing could potentially provide richer contextual interpretation than BPM alone.
+7.1.2 Sound Mapping Challenges
+One of the most difficult conceptual challenges was designing meaningful relationships between physiological signals and sound output.
+Initially, the project attempted to directly map heart-rate behavior into generative music structures. However, this mapping quickly became difficult to justify scientifically.
+The team experimented with multiple mapping strategies, including BPM-based sound switching, waveform-driven sound variation, intensity-based sound layering, and environmental context integration. Many early mappings felt arbitrary or lacked meaningful interpretation. After multiple iterations, the final system shifted toward adaptive sound atmospheres instead of strict emotional classification.
+The final approach uses physiological activity and environmental context as soft interaction inputs rather than scientifically validated emotional outputs.
+Future improvements may include more advanced sound synthesis, adaptive procedural audio generation, machine-learning-based sound recommendation, or user-personalized interaction models.
+
+7.2 Future Improvements
+Several possible future extensions include:
+	•	Standalone speaker integration
+	•	Wireless mobile applications
+	•	Wearable implementations
+	•	Cloud-based data visualization
+	•	Long-term physiological monitoring
+	•	Personalized adaptive sound environments
+The project could also evolve toward broader applications related to:
+	•	Calm technology
+	•	Wellness interaction
+	•	Biofeedback systems
+	•	Adaptive multimedia experiences
+
+8. Conclusion
+This project explored the development of an embedded interactive system combining physiological sensing, TinyML inference, environmental-context analysis, and adaptive sound interaction.
+Using a MAX30102 sensor and ESP32-S3 microcontroller, the system successfully demonstrated:
+	•	Real-time PPG acquisition
+	•	BPM estimation
+	•	Global normalization
+	•	TinyML-based signal-quality classification
+	•	WiFi environmental scanning
+	•	Adaptive sound interaction
+One of the most important outcomes of the project was not simply the technical implementation itself, but the realization that physiological interpretation is significantly more complicated than initially expected.
+At the beginning of the project, the team believed that heart-rate activity could be directly mapped into emotional states or generative musical behavior. However, experimentation with real sensor data and literature review revealed major limitations in using BPM alone for reliable emotional interpretation.
+This realization fundamentally changed the project direction. Instead of attempting scientific emotion detection, the final system became an exploratory interactive platform investigating how physiological activity and environmental context may influence adaptive sound atmospheres.
+The project also provided practical experience in:
+	•	Embedded system development
+	•	Physiological signal processing
+	•	TinyML deployment
+	•	TensorFlow Lite Micro integration
+	•	Real-time software-hardware communication
+	•	Interactive system design
+Although the current implementation remains experimental, the project demonstrates the potential of combining embedded AI, physiological sensing, and adaptive multimedia interaction within resource-constrained systems.
+More importantly, the project highlighted the importance of critically evaluating assumptions when working with physiological data and human-centered interactive technologies.
+
+
+References
+	•	Alvarsson, J. J., Wiens, S., & Nilsson, M. E. (2010). Stress Recovery during Exposure to Nature Sound and Environmental Noise. International Journal of Environmental Research and Public Health, 7(3), 1036–1046.
+	•	Can, Y. S., Arnrich, B., & Ersoy, C. (2019). Stress detection in daily life scenarios using smart phones and wearable sensors: A survey. Journal of Biomedical Informatics, 92, 103139.
+	•	Dzedzickis, A., Kaklauskas, A., & Bucinskas, V. (2020). Human Emotion Recognition: Review of Sensors and Methods. Sensors, 20(3), 592.
+	•	Juslin, P. N., & Västfjäll, D. (2008). Emotional responses to music: The need to consider underlying mechanisms. Behavioral and Brain Sciences, 31(5), 559–575.
+	•	Kellaris, J. J., & Kent, R. J. (1993). An exploratory investigation of responses elicited by music varying in tempo, tonality, and texture. Journal of Consumer Psychology, 2(4), 381–401.
+	•	Shu, L., Xie, J., Yang, M., Li, Z., Li, Z., Liao, D., Xu, X., & Yang, X. (2018). A Review of Emotion Recognition Using Physiological Signals. Sensors, 18(7), 2074.
+

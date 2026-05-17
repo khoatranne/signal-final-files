@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural State Harmonizer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.1/socket.io.js"></script>
+</head>
+<body>
+    <div class="background-mesh"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <h1>Neural State Harmonizer</h1>
+            </div>
+            <div class="preset-selector">
+                <label for="bpm-preset">Target State:</label>
+                <select id="bpm-preset">
+                    <option value="60">Deep Calm (60 BPM)</option>
+                    <option value="72" selected>Relaxed (72 BPM)</option>
+                    <option value="80">Focused (80 BPM)</option>
+                </select>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <!-- Left Column: Biometrics -->
+            <section class="panel biometrics">
+                <div class="panel-header">
+                    <h2>Biometrics</h2>
+                    <div style="display:flex; gap:10px;">
+                        <div id="esp-status" class="status-indicator danger">ESP Not Found</div>
+                        <div id="sensor-status" class="status-indicator">Signal: Wait...</div>
+                    </div>
+                </div>
+                
+                <div class="bpm-display">
+                    <span id="current-bpm" class="bpm-value">--</span>
+                    <span class="bpm-label">BPM</span>
+                </div>
+                
+                <div class="chart-container">
+                    <canvas id="bpmChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Middle Column: Environment -->
+            <section class="panel environment">
+                <div class="panel-header">
+                    <h2>Environment Scan</h2>
+                </div>
+                <div class="env-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon wifi-icon"></div>
+                        <div class="stat-info">
+                            <span class="stat-title">WiFi Density</span>
+                            <span id="wifi-count" class="stat-value">--</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon rssi-icon"></div>
+                        <div class="stat-info">
+                            <span class="stat-title">Avg RSSI</span>
+                            <span id="avg-rssi" class="stat-value">--</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon bt-icon"></div>
+                        <div class="stat-info">
+                            <span class="stat-title">BT Devices</span>
+                            <span id="bt-count" class="stat-value">--</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="algo-status">
+                    <h3>Mixer Algorithm</h3>
+                    <p id="algo-feedback">Waiting for sensor data to adjust audio generation...</p>
+                </div>
+            </section>
+
+            <!-- Right Column: Audio Mix -->
+            <section class="panel audio-mix">
+                <div class="panel-header">
+                    <h2>Live Soundscape</h2>
+                </div>
+                
+                <div class="layer-container" id="layer1-container">
+                    <div class="layer-info">
+                        <span class="layer-name">L1: Ambient</span>
+                        <span class="layer-track" id="l1-track">No track loaded</span>
+                    </div>
+                    <div class="layer-tags" id="l1-tags"></div>
+                    <div class="layer-visualizer">
+                        <div class="bar" style="width: 30%"></div>
+                    </div>
+                </div>
+
+                <div class="layer-container" id="layer2-container">
+                    <div class="layer-info">
+                        <span class="layer-name">L2: Nature</span>
+                        <span class="layer-track" id="l2-track">No track loaded</span>
+                    </div>
+                    <div class="layer-tags" id="l2-tags"></div>
+                    <div class="layer-visualizer">
+                        <div class="bar" style="width: 50%"></div>
+                    </div>
+                </div>
+
+                <div class="layer-container" id="layer3-container">
+                    <div class="layer-info">
+                        <span class="layer-name">L3: Melodic</span>
+                        <span class="layer-track" id="l3-track">No track loaded</span>
+                    </div>
+                    <div class="layer-tags" id="l3-tags"></div>
+                    <div class="layer-visualizer">
+                        <div class="bar" style="width: 20%"></div>
+                    </div>
+                </div>
+                
+                <button id="start-audio-btn" class="primary-btn">Initialize Audio Engine</button>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

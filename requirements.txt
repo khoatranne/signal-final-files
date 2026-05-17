@@ -1,0 +1,6 @@
+flask
+flask-socketio
+pyserial
+librosa
+numpy
+soundfile
